@@ -50,6 +50,31 @@ DOMAIN,p3-webcast.douyinpic.com,DIRECT
 IP-CIDR,223.109.238.56/32,REJECT-DROP,no-resolve
 DOMAIN,optimus-ads-ykx.amap.com,REJECT
 DOMAIN,optimus-ads.amap.com,REJECT
+DOMAIN,adashx.m.taobao.com,REJECT
+DOMAIN,ossgw.alicdn.com,REJECT
+DOMAIN,ems.youku.com,REJECT
+DOMAIN,hudong.alicdn.com,REJECT
+DOMAIN,h-adashx.ut.taobao.com,REJECT
+DOMAIN,ut.taobao.com,REJECT
+DOMAIN-SUFFIX,dsp.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,fav.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,m.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,mclick.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,redirect.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,simba.m.taobao.com,REJECT
+DOMAIN-SUFFIX,srd.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,textlink.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,unitacs.m.taobao.com,REJECT
+DOMAIN-SUFFIX,adashx4yt.m.taobao.com,REJECT
+DOMAIN-SUFFIX,tns.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,click.mz.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,click.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,click.tz.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,stat.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,m-adash.m.taobao.com,REJECT
+DOMAIN-SUFFIX,adashbc.m.taobao.com,REJECT
+DOMAIN-SUFFIX,tunion-api.m.taobao.com,REJECT
+DOMAIN-SUFFIX,acs4baichuan.m.taobao.com,REJECT
 DOMAIN,gwp.xiaojukeji.com,REJECT
 DOMAIN,gwpgz.diditaxi.com.cn,REJECT
 DOMAIN,adtrack.xiaojukeji.com,REJECT
@@ -326,6 +351,7 @@ https://tagit.hyhuo.com/recover/list reject-200
 ^https?:\/\/yuudnn.lz-qs.com.*\/mrtb\/getAdSlotList reject
 ^https?:\/\/rengine-platform\.llsapp\.com\/auth\/api\/remoteResource\/darwin reject-200
 ^https?:\/\/apptec\.leapmotor\.cn\/appNewInterface\/getAppStartPageInfo reject-200
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alimama\.etao\.config\.query reject-200
 ^https?:\/\/ad\.lofter\.com\/.*yitou\/madr reject-200
 ^https?:\/\/.*mting\.info\/advert\/ClientAdvertList\.action reject-200
 ^https?:\/\/adx.*anythinktech\.com\/bid reject-200
@@ -440,6 +466,7 @@ https://top-widgets-api.xiaozujian.com/api/ad/config reject-200
 ^https?:\/\/adm\.10jqka\.com\.cn\/interface\/ad\/recommend reject-200
 ^https?:\/\/client\.tujia\.com\/bnbapp-node\/app\/portal\/getStartPictureAdvertising reject-200
 ^https?:\/\/td\.cgmcare\.cn\/api\/ad reject-200
+^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.fc\.resource\.tacdata\.get reject-200
 ^https?:\/\/www\.zjyilin\.com\/hykweb\/\/index\/openImg reject-200
 ^https?:\/\/api-access\.[0-9a-zA-Z_-]+\.com\/api\/ad reject-200
 ^https?:\/\/gw-app-gateway\.gwmapp-w\.com\/app-api.*Type=APPSECONDAD reject-200
@@ -516,6 +543,7 @@ https://new-app-api.ylyk.com/v1/user/myinfo/adviser reject-200
 ^https?:\/\/i\.ys7\.com\/api\/ads\/ reject-200
 ^https?:\/\/api\.ys7\.com.*\/getAdvertising reject-200
 ^https?:\/\/.*\.yuxueyuan\.cn\/yxy-api-gateway\/api\/json\/advert\/getsAdStartScreen reject-200
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.etao\.noah\.query.*etao_splash reject-200
 ^https?:\/\/ytmsout\.radio\.cn\/publish\/recScreen\/getLoadPage reject-200
 ^https?:\/\/m\.msyc\.cc\/app\/getBootPage\/v\d reject-200
 ^https?:\/\/1jietu\.com\/apiv\d\/ad reject-200
@@ -597,10 +625,16 @@ https://new-app-api.ylyk.com/v1/user/myinfo/adviser reject-200
 ^https?:\/\/app-sh\.catlinks\.cn\/api\/token\/banner\/listOnDevicePage.* reject-200
 ^https?:\/\/static\.catlinks\.cn\/image\/exchange20260807\.jpg.* reject-200
 ^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.fliggy\.crm\.screen\.(allresource|predict) reject-dict
+^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.advertisementservice\.getadv reject-dict
+^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alimama\.etao\.config\.query\/.+?etao_advertise reject-dict
 ^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alimusic\.common\.mobileservice\.startinit reject-dict
+^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.etao\.noah\.query\/.+tao_splash reject-dict
 ^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopadvertiseapi\.queryadvertise reject-dict
+^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.o2o\.ad\.gateway\.get reject-dict
 ^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.taobao\.idle\.home\.welcome reject-dict
 ^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.trip\.activity\.querytmsresources reject-dict
+^https:\/\/(?:gw|heic)\.alicdn\.com\/imgextra\/i\d\/\d*\/?[\w!]+-\d-(?:octopus|tps)-(?:1080|1125)-\d{4}\.(?:jpg|png)_(?:1\d{3}|9\d{2})x(?:\d|1\d{3}|9\d{2})q[59]0 reject-dict
+^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(volvo\.secondfloor\.getconfig|wireless\.home\.newface\.awesome\.get) reject-dict
 ^https:\/\/nbcps-mtop\.cainiao\.com\/gw\/mtop\.cainiao\.nbcps\.presentation\.fetch\.cn reject
 ^https:\/\/netflow-mtop\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.index reject
 ^https:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.adkeyword\.get\.cn reject
@@ -673,6 +707,7 @@ https://new-app-api.ylyk.com/v1/user/myinfo/adviser reject-200
 ^https?:\/\/[a-zA-Z0-9_.-]+\.cainiao\.com\/gw\/mtop\.cainiao\.nbcps\.presentation\.fetch\.cn reject-200
 ^https?:\/\/[a-zA-Z0-9_.-]+\.cainiao\.com\/gw\/mtop\.cainiao\.app\.home\.v\d+\.bottom\.area reject-200
 ^https?:\/\/[a-zA-Z0-9_.-]+\.taobao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\. reject-200
+^https?:\/\/[a-zA-Z0-9_.-]+\.taobao\.com\/gw\/mtop\.alimama\.abyss\.unionpage\.get reject-200
 ^https?:\/\/[a-zA-Z0-9_.-]+\.taobao\.com\/gw\/mtop\.cainiao\.adx\.flyad\.getad reject-200
 ^https?:\/\/[a-zA-Z0-9_.-]+\.taobao\.com\/gw\/mtop\.cainiao\.nbmensa\.research\.researchservice\.consultmerge reject-200
 ^https?:\/\/api\.gotokeep\.com\/guide-webapp\/v\d\/popup\/getPopUp reject
@@ -726,6 +761,7 @@ https://new-app-api.ylyk.com/v1/user/myinfo/adviser reject-200
 ^https?:\/\/h\.app\.coc\.10086\.cn\/biz-orange\/DH\/popupWindow\/getDetail reject-200
 ^https?:\/\/api\.wtzw\.com\/api\/free\/dd(?:\?.*)?$ response-body-json-jq '.data.ad={}'
 ^https?:\/\/api\.qeeniao\.com\/nap\/ad response-body-json-jq '.data={}'
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba.*mytab response-body-json-jq '.data.model.children |= map(select(.name | contains("营销") | not))'
 ^https?:\/\/api\.weibo\.cn\/\d+\/statuses\/container_timeline_hot(?:\?.*)?$ response-body-json-jq 'if (.items|type)=="array" then .items |= map(select(((.category != "group") and (.category != "card")) or (((tostring | test("infeed_may_interest|infeed_friends_recommend|可能感兴趣的人|可能感兴趣|推荐关注")) | not)))) else . end'
 ^https:\/\/(cn-acs\.m|e2e-mtop)\.cainiao\.com\/gw\/mtop\.cainiao\.app\.e2e\.engine\.page\.fetch response-body-json-jq 'del(.data.data.data.mainSearch.bizData.searchContents, .data.data.data.operationList)'
 ^https:\/\/e2e-mtop\.cainiao\.com\/gw\/mtop\.cainiao\.app\.e2e\.engine\.page\.fetch\.cn response-body-json-jq 'del(.data.data.banner, .data.data.activity, .data.data.vip)'
@@ -863,6 +899,7 @@ response if ${url} ~= /^https?:\/\/lcen\.xiaote\.net\/api\/graphql/ then script(
 response if ${url} ~= /^https?:\/\/apps\.workair\.cn\/app\/version/ then script("https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/scripts/replace-body.js", "ads%22-%3Eddgksf2013%22") with tag="replaceBody", timeout=30, requires_body=true
 response if ${url} ~= /^https?:\/\/gw\.xiaocantech\.com\/rpc(?:\?.*)?$/ then script("https://raw.githubusercontent.com/yxyjoyce/shadowrocket-adblock/main/xiaocan-matchplacement-shadowrocket.js") with tag="xiaocanMatchPlacement", timeout=30, requires_body=true
 response if ${url} ~= /^https?:\/\/api\.zhihu\.com\/commercial_api.*launch_v2/ then script("https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/zhihu_openads.js") with tag="zhihu_openads", timeout=60, requires_body=true
+response if ${url} ~= /^https:\/\/(?:guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(?:cloudvideo\.video\.query|wireless\.home\.splash\.awesome\.get)|poplayer\.template\.alibaba\.com\/\w+\.json)/ then script("https://raw.githubusercontent.com/yxyjoyce/shadowrocket-adblock/main/scripts/taobao-rstore-response-shadowrocket.js") with tag="taobaoRStore", timeout=60, requires_body=true
 response if ${url} ~= /^https:\/\/app\.bilibili\.com\/x\/v2\/splash\/list/ then script("https://raw.githubusercontent.com/yxyjoyce/shadowrocket-adblock/main/bilibili_json.js") with tag="bilibili.ads", timeout=60, requires_body=true
 response if ${url} ~= /^https?:\/\/app\.bilibili\.com\/x\/v2\/account\/myinfo\?/ then script("https://raw.githubusercontent.com/yxyjoyce/shadowrocket-adblock/main/bilibili_json.js") with tag="bilibili.ads", timeout=60, requires_body=true
 response if ${url} ~= /^https?:\/\/app\.bilibili\.com\/x\/v2\/feed\/index/ then script("https://raw.githubusercontent.com/yxyjoyce/shadowrocket-adblock/main/bilibili_json.js") with tag="bilibili.ads", timeout=60, requires_body=true
