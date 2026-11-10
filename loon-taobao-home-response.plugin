@@ -1,0 +1,14 @@
+#!name = 淘宝定位-首页响应
+#!desc = 淘宝首页开屏、弹窗与营销 Tab 响应逻辑；与广告域名插件同时启用时以拦截为先
+#!type = normal
+#!loon_version = 3.5.1(983)
+
+[Rewrite]
+^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(volvo\.secondfloor\.getconfig|wireless\.home\.newface\.awesome\.get) reject-dict
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba.*mytab response-body-json-jq '.data.model.children |= map(select(.name | contains("营销") | not))'
+
+[Script]
+response if ${url} ~= /^https:\/\/(?:guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(?:cloudvideo\.video\.query|wireless\.home\.splash\.awesome\.get)|poplayer\.template\.alibaba\.com\/\w+\.json)/ then script("https://raw.githubusercontent.com/yxyjoyce/shadowrocket-adblock/main/scripts/taobao-rstore-response-shadowrocket.js") with tag="taobaoRStore", timeout=60, requires_body=true
+
+[Mitm]
+hostname = acs.m.taobao.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com

@@ -1,0 +1,9 @@
+#!name = 淘宝定位-amdc
+#!desc = 淘宝定位用 amdc 规则；含任意主机 /amdc/mobileDispatch，可能影响其他 App
+#!type = normal
+#!loon_version = 3.5.1(983)
+
+# 宽泛规则：会匹配任意符合路径的主机，可能影响其他 App；按需单独启用。
+[Script]
+response if ${url} ~= /^http:\/\/[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+){1,4}(:\d+)?\/amdc\/mobileDispatch/ then script("https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amdc.js") with tag="amdc", timeout=60, requires_body=true
+response if ${url} ~= /^http:\/\/amdc\.m\.taobao\.com/ then script("https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amdc.js") with tag="amdc", timeout=60, requires_body=true
