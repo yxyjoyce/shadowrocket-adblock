@@ -1,0 +1,390 @@
+# =========================================================
+# 布丁狗订阅转换 - 全地区 AUTO + AIGC 避开 HK/SG/TW/US 定制版
+# =========================================================
+
+dns:
+  nameserver-policy:
+    '+.chatgpt.com':
+      - 'https://1.1.1.1/dns-query#AIGC'
+      - 'https://dns.google/dns-query#AIGC'
+    '+.openai.com':
+      - 'https://1.1.1.1/dns-query#AIGC'
+      - 'https://dns.google/dns-query#AIGC'
+    '+.oaistatic.com':
+      - 'https://1.1.1.1/dns-query#AIGC'
+      - 'https://dns.google/dns-query#AIGC'
+    '+.oaiusercontent.com':
+      - 'https://1.1.1.1/dns-query#AIGC'
+      - 'https://dns.google/dns-query#AIGC'
+    '+.anthropic.com':
+      - 'https://1.1.1.1/dns-query#AIGC'
+      - 'https://dns.google/dns-query#AIGC'
+    '+.claude.ai':
+      - 'https://1.1.1.1/dns-query#AIGC'
+      - 'https://dns.google/dns-query#AIGC'
+
+rule-providers:
+  private:
+    url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/private.yaml
+    path: ./ruleset/private.yaml
+    behavior: domain
+    interval: 86400
+    format: yaml
+    type: http
+  cn_domain:
+    url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.yaml
+    path: ./ruleset/cn_domain.yaml
+    behavior: domain
+    interval: 86400
+    format: yaml
+    type: http
+  telegram_domain:
+    url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/telegram.yaml
+    path: ./ruleset/telegram_domain.yaml
+    behavior: domain
+    interval: 86400
+    format: yaml
+    type: http
+  google_domain:
+    url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google.yaml
+    path: ./ruleset/google_domain.yaml
+    behavior: domain
+    interval: 86400
+    format: yaml
+    type: http
+  geolocation-!cn:
+    url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/geolocation-!cn.yaml
+    path: ./ruleset/geolocation-!cn.yaml
+    behavior: domain
+    interval: 86400
+    format: yaml
+    type: http
+  cn_ip:
+    url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/cn.yaml
+    path: ./ruleset/cn_ip.yaml
+    behavior: ipcidr
+    interval: 86400
+    format: yaml
+    type: http
+  telegram_ip:
+    url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/telegram.yaml
+    path: ./ruleset/telegram_ip.yaml
+    behavior: ipcidr
+    interval: 86400
+    format: yaml
+    type: http
+  google_ip:
+    url: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/google.yaml
+    path: ./ruleset/google_ip.yaml
+    behavior: ipcidr
+    interval: 86400
+    format: yaml
+    type: http
+  bing:
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Bing/Bing.yaml
+    path: ./ruleset/bing.yaml
+    behavior: classical
+    interval: 86400
+    format: yaml
+    type: http
+  copilot:
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Copilot/Copilot.yaml
+    path: ./ruleset/copilot.yaml
+    behavior: classical
+    interval: 86400
+    format: yaml
+    type: http
+  claude:
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Claude/Claude.yaml
+    path: ./ruleset/claude.yaml
+    behavior: classical
+    interval: 86400
+    format: yaml
+    type: http
+  bard:
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/BardAI/BardAI.yaml
+    path: ./ruleset/bard.yaml
+    behavior: classical
+    interval: 86400
+    format: yaml
+    type: http
+  openai:
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/OpenAI/OpenAI.yaml
+    path: ./ruleset/openai.yaml
+    behavior: classical
+    interval: 86400
+    format: yaml
+    type: http
+  steam:
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Steam/Steam.yaml
+    path: ./ruleset/steam.yaml
+    behavior: classical
+    interval: 86400
+    format: yaml
+    type: http
+  game:
+    url: https://testingcf.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Game/Game.yaml
+    path: ./ruleset/game.yaml
+    behavior: classical
+    interval: 86400
+    format: yaml
+    type: http
+
+proxy-groups:
+  # 1. 主代理组 (包含所有节点与 AUTO 分组)
+  - icon: https://testingcf.jsdelivr.net/gh/Orz-3/mini@master/Color/Static.png
+    include-all: true
+    exclude-filter: (?i)GB|Traffic|Expire|Premium|频道|订阅|ISP|流量|到期|重置
+    name: PROXY
+    type: select
+    proxies:
+      - AUTO
+      - AIGC
+      - AIGC AUTO
+      - 0.5x AUTO
+      - JP AUTO
+      - KR AUTO
+      - 🇪🇺 欧洲 AUTO
+      - 🌏 其他地区 AUTO
+      - HK AUTO
+      - SG AUTO
+      - US AUTO
+      - DIRECT
+
+  # 3. AIGC 手动选择组；AIGC AUTO 为自动测速入口
+  - icon: https://testingcf.jsdelivr.net/gh/Orz-3/mini@master/Color/OpenAI.png
+    name: AIGC
+    type: select
+    proxies:
+      - AIGC AUTO
+    include-all-proxies: true
+    filter: '(?i)^(?!.*(香港|港|HK|HongKong|台湾|台|TW|Taiwan)).*'
+    exclude-filter: '(?i)GB|Traffic|Expire|Premium|频道|订阅|ISP|流量|到期|重置|Clash|不可用|看使用|失效|过期|无效|故障|停用'
+
+  # 4. AIGC 自动测速组
+  - icon: https://testingcf.jsdelivr.net/gh/Orz-3/mini@master/Color/Urltest.png
+    name: AIGC AUTO
+    type: url-test
+    tolerance: 200
+    url: http://www.gstatic.com/generate_204
+    interval: 15
+    timeout: 4000
+    max-failed-times: 1
+    expected-status: 204
+    lazy: false
+    include-all-proxies: true
+    filter: '(?i)^(?!.*(香港|港|HK|HongKong|台湾|台|TW|Taiwan)).*'
+    exclude-filter: '(?i)GB|Traffic|Expire|Premium|频道|订阅|ISP|流量|到期|重置|Clash|不可用|看使用|失效|过期|无效|故障|停用'
+
+  - icon: https://testingcf.jsdelivr.net/gh/Orz-3/mini@master/Color/Telegram.png
+    name: Telegram
+    type: select
+    proxies:
+      - PROXY
+      - SG AUTO
+      - HK AUTO
+      - JP AUTO
+      - US AUTO
+      - DIRECT
+
+  - icon: https://testingcf.jsdelivr.net/gh/Orz-3/mini@master/Color/Google.png
+    name: Google
+    type: select
+    proxies:
+      - PROXY
+      - AUTO
+      - DIRECT
+
+  - icon: https://testingcf.jsdelivr.net/gh/Orz-3/mini@master/Color/Steam.png
+    name: Steam
+    type: select
+    proxies:
+      - DIRECT
+      - PROXY
+
+  - icon: https://testingcf.jsdelivr.net/gh/Orz-3/mini@master/Color/YouTube.png
+    name: YouTube
+    type: select
+    proxies:
+      - PROXY
+      - AUTO
+      - DIRECT
+
+  - icon: https://testingcf.jsdelivr.net/gh/Orz-3/mini@master/Color/Netflix.png
+    name: Netflix
+    type: select
+    proxies:
+      - PROXY
+      - AUTO
+      - DIRECT
+
+  - icon: https://testingcf.jsdelivr.net/gh/Orz-3/mini@master/Color/Bilibili.png
+    name: Bilibili
+    type: select
+    proxies:
+      - DIRECT
+      - HK AUTO
+      - PROXY
+
+  - icon: https://testingcf.jsdelivr.net/gh/Orz-3/mini@master/Color/Apple.png
+    name: Apple
+    type: select
+    proxies:
+      - DIRECT
+      - PROXY
+
+  - icon: https://testingcf.jsdelivr.net/gh/Orz-3/mini@master/Color/Microsoft.png
+    name: Microsoft
+    type: select
+    default-selected: DIRECT
+    proxies:
+      - DIRECT
+      - PROXY
+
+  # 5. 全节点自动测速组
+  - icon: https://testingcf.jsdelivr.net/gh/Orz-3/mini@master/Color/Urltest.png
+    include-all: true
+    exclude-filter: (?i)GB|Traffic|Expire|Premium|频道|订阅|ISP|流量|到期|重置|(?:\*|x|×)[0-9]+(?:\.[0-9]+)?|[0-9]+(?:\.[0-9]+)?(?:x|倍|倍率)
+    name: AUTO
+    type: url-test
+    interval: 60
+    tolerance: 100
+
+  # 6. 各地区专属 AUTO 分组
+  - name: "HK AUTO"
+    type: url-test
+    include-all: true
+    exclude-filter: '(?i)(?:\*|x)0\.5'
+    url: "http://www.gstatic.com/generate_204"
+    interval: 300
+    tolerance: 50
+    filter: "(?i)(香港|港|HK|HongKong)"
+
+  - name: "JP AUTO"
+    type: url-test
+    include-all: true
+    exclude-filter: '(?i)(?:\*|x)0\.5'
+    url: "http://www.gstatic.com/generate_204"
+    interval: 300
+    tolerance: 50
+    filter: "(?i)(日本|JP|Japan)"
+
+  - name: "SG AUTO"
+    type: url-test
+    include-all: true
+    exclude-filter: '(?i)(?:\*|x)0\.5'
+    url: "http://www.gstatic.com/generate_204"
+    interval: 300
+    tolerance: 50
+    filter: "(?i)(新加坡|SG|Singapore)"
+
+  - name: "US AUTO"
+    type: url-test
+    include-all: true
+    exclude-filter: '(?i)(?:\*|x)0\.5'
+    url: "http://www.gstatic.com/generate_204"
+    interval: 300
+    tolerance: 50
+    filter: "(?i)(美国|美|US|United States)"
+
+  - name: "KR AUTO"
+    type: url-test
+    include-all: true
+    exclude-filter: '(?i)(?:\*|x)0\.5'
+    url: "http://www.gstatic.com/generate_204"
+    interval: 300
+    tolerance: 50
+    filter: "(?i)(韩国|韩|KR|Korea)"
+
+  - name: "🇪🇺 欧洲 AUTO"
+    type: url-test
+    include-all: true
+    exclude-filter: '(?i)(?:\*|x)0\.5'
+    url: "http://www.gstatic.com/generate_204"
+    interval: 300
+    tolerance: 50
+    filter: "(?i)(德国|法国|英国|DE|FR|UK|EU|欧洲)"
+
+  - name: "🌏 其他地区 AUTO"
+    type: url-test
+    include-all: true
+    exclude-filter: '(?i)(?:\*|x)0\.5'
+    url: "http://www.gstatic.com/generate_204"
+    interval: 300
+    tolerance: 50
+    filter: "(?i)(巴西|泰国|土耳其|印度|越南|马来|BR|TH|TR|IN|VN|MY)"
+
+  # 7. 0.5 倍率节点自动测速组；同时提供给普通代理和 AIGC 组手动选择
+  - name: "0.5x AUTO"
+    type: url-test
+    include-all: true
+    url: "http://www.gstatic.com/generate_204"
+    interval: 300
+    tolerance: 50
+    filter: '(?i)(?:\*|x)0\.5'
+
+  # 8. 全局模式入口：全局模式进入 PROXY 组
+  - name: GLOBAL
+    type: select
+    proxies:
+      - PROXY
+
+rules:
+  - "RULE-SET,private,DIRECT"
+  - "DOMAIN,cn.download.nvidia.com,DIRECT"
+  - "DOMAIN,international-gfe.download.nvidia.com,DIRECT"
+  # Microsoft Store relies on these services during startup; keep them ahead of AIGC/general rules and direct.
+  - "DOMAIN-SUFFIX,data.microsoft.com,DIRECT"
+  - "DOMAIN-SUFFIX,office.com,DIRECT"
+  - "DOMAIN-SUFFIX,xboxservices.com,DIRECT"
+  - "DOMAIN-SUFFIX,graph.microsoft.com,DIRECT"
+  - "DOMAIN-SUFFIX,oneocsp.microsoft.com,DIRECT"
+  - "DOMAIN,www.microsoft.com,DIRECT"
+  - "DOMAIN-SUFFIX,chatgpt.com,AIGC"
+  - "DOMAIN-SUFFIX,openai.com,AIGC"
+  - "RULE-SET,bing,AIGC"
+  - "RULE-SET,copilot,AIGC"
+  - "RULE-SET,bard,AIGC"
+  - "RULE-SET,openai,AIGC"
+  - "RULE-SET,claude,AIGC"
+  # Microsoft Store / Delivery Optimization / Microsoft account endpoints
+  - "DOMAIN-SUFFIX,mp.microsoft.com,Microsoft"
+  - "DOMAIN-SUFFIX,delivery.mp.microsoft.com,Microsoft"
+  - "DOMAIN-SUFFIX,do.dsp.mp.microsoft.com,Microsoft"
+  - "DOMAIN-SUFFIX,windowsupdate.com,Microsoft"
+  - "DOMAIN-SUFFIX,update.microsoft.com,Microsoft"
+  - "DOMAIN-SUFFIX,iris.microsoft.com,Microsoft"
+  - "DOMAIN-SUFFIX,s-microsoft.com,Microsoft"
+  - "DOMAIN-SUFFIX,microsoftstore.com,Microsoft"
+  - "DOMAIN,storeedge.microsoft.com,Microsoft"
+  - "DOMAIN,da.xboxservices.com,Microsoft"
+  - "DOMAIN-SUFFIX,passport.net,Microsoft"
+  - "DOMAIN-SUFFIX,msauth.net,Microsoft"
+  - "DOMAIN-SUFFIX,msftauth.net,Microsoft"
+  - "DOMAIN-SUFFIX,notify.windows.com,Microsoft"
+  - "DOMAIN,login.live.com,Microsoft"
+  - "DOMAIN,account.microsoft.com,Microsoft"
+  - "DOMAIN,mucp.api.account.microsoft.com,Microsoft"
+  - "DOMAIN,clientconfig.passport.net,Microsoft"
+  - "DOMAIN,store.steampowered.com,PROXY"
+  - "DOMAIN-SUFFIX,steamcommunity.com,PROXY"
+  - "DOMAIN-SUFFIX,steamcommunity-a.akamaihd.net,PROXY"
+  - "DOMAIN-SUFFIX,steamstore-a.akamaihd.net,PROXY"
+  - "DOMAIN-KEYWORD,steamstore,PROXY"
+  - "DOMAIN-KEYWORD,steamuserimages,PROXY"
+  - "DOMAIN-SUFFIX,steamstatic.com,PROXY"
+  - "DOMAIN-SUFFIX,steamcontent.com,DIRECT"
+  - "DOMAIN,steampipe.akamaized.net,DIRECT"
+  - "DOMAIN-SUFFIX,playoverwatch.net,Steam"
+  - "DOMAIN-SUFFIX,palworldgame.com,DIRECT"
+  - "DOMAIN-SUFFIX,steamserver.net,DIRECT"
+  - "RULE-SET,steam,PROXY"
+  - "RULE-SET,game,Steam"
+  - "RULE-SET,telegram_domain,Telegram"
+  - "RULE-SET,telegram_ip,Telegram"
+  - "RULE-SET,google_domain,Google"
+  - "RULE-SET,google_ip,Google"
+  - "RULE-SET,geolocation-!cn,PROXY"
+  - "RULE-SET,cn_domain,DIRECT"
+  - "RULE-SET,cn_ip,DIRECT"
+  - "MATCH,PROXY"
